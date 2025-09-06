@@ -8,13 +8,10 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class TeacherService {
 
     private final TeacherRepository teacherRepository;
-
-    public TeacherService(TeacherRepository teacherRepository) {
-        this.teacherRepository = teacherRepository;
-    }
 
     public List<Teacher> getAllTeachersWithUserDetails() {
         return teacherRepository.findAllWithUserDetails();
